@@ -1,6 +1,5 @@
 import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
 import dev.s7a.gradle.minecraft.server.tasks.LaunchMinecraftServerTask
-import net.minecrell.pluginyml.bukkit.BukkitPluginDescription
 import org.gradle.kotlin.dsl.register
 
 plugins {
@@ -34,7 +33,7 @@ dependencies {
     }
 }
 
-configure<BukkitPluginDescription> {
+bukkit {
     main = "dev.s7a.example.ExamplePlugin"
     author = "sya_ri"
     version = rootProject.version.toString()

@@ -19,8 +19,8 @@ Add the following dependencies to your `build.gradle.kts`
 
 ```kotlin
 plugins {
-    kotlin("jvm") version "2.4.10"
-    id("com.google.devtools.ksp") version "2.3.11"
+    kotlin("jvm") version "2.5.0"
+    id("com.google.devtools.ksp") version "2.3.16"
 }
 
 repositories {
@@ -46,7 +46,7 @@ dependencies {
     include(implementation("dev.s7a:ktConfig-fabric:2.3.0")!!)
     include(implementation("org.spongepowered:configurate-yaml:4.2.0")!!)
     include(implementation("org.spongepowered:configurate-core:4.2.0")!!)
-    include(implementation("io.leangen.geantyref:geantyref:1.3.16")!!)
+    include(implementation("io.leangen.geantyref:geantyref:2.0.1")!!)
     include(implementation("net.kyori:option:1.1.0")!!)
 }
 
