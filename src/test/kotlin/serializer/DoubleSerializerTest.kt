@@ -9,6 +9,9 @@ class DoubleSerializerTest {
     fun testZero() = testSerializer(0.0, DoubleSerializer)
 
     @Test
+    fun testNegativeZero() = testSerializer(-0.0, DoubleSerializer)
+
+    @Test
     fun testPositive() = testSerializer(Double.MAX_VALUE, DoubleSerializer)
 
     @Test

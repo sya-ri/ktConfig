@@ -9,6 +9,9 @@ class FloatSerializerTest {
     fun testZero() = testSerializer(0.0f, FloatSerializer)
 
     @Test
+    fun testNegativeZero() = testSerializer(-0.0f, FloatSerializer)
+
+    @Test
     fun testPositive() = testSerializer(Float.MAX_VALUE, FloatSerializer)
 
     @Test

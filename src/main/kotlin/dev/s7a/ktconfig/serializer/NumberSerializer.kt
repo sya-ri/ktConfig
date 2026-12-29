@@ -27,6 +27,7 @@ object NumberSerializer : Serializer.Keyable<Number> {
                     INFINITY -> Double.POSITIVE_INFINITY
                     NEGATIVE_INFINITY -> Double.NEGATIVE_INFINITY
                     NOT_A_NUMBER -> Double.NaN
+                    "-0.0" -> -0.0
                     else -> BigDecimal(value)
                 }
             }

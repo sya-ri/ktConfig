@@ -1,5 +1,6 @@
 package serializer
 
+import dev.s7a.ktconfig.serializer.DoubleSerializer
 import dev.s7a.ktconfig.serializer.IntSerializer
 import dev.s7a.ktconfig.serializer.MapSerializer
 import dev.s7a.ktconfig.serializer.StringSerializer
@@ -7,6 +8,13 @@ import testSerializer
 import kotlin.test.Test
 
 class MapSerializerTest {
+    @Test
+    fun testSignedZeroKeys() =
+        testSerializer(
+            mapOf(-0.0 to "negative", 0.0 to "positive"),
+            MapSerializer(DoubleSerializer, StringSerializer),
+        )
+
     @Test
     fun testEmpty() =
         testSerializer(
