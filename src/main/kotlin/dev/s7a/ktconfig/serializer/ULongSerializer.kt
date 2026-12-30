@@ -9,5 +9,5 @@ package dev.s7a.ktconfig.serializer
 object ULongSerializer : TransformSerializer.Keyable<ULong, Number>(NumberSerializer) {
     override fun decode(value: Number) = value.toLong().toULong()
 
-    override fun encode(value: ULong) = value.toLong()
+    override fun encode(value: ULong) = value.toBigInteger()
 }

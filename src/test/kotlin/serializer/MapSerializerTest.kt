@@ -1,5 +1,6 @@
 package serializer
 
+import dev.s7a.ktconfig.serializer.DoubleSerializer
 import dev.s7a.ktconfig.serializer.IntSerializer
 import dev.s7a.ktconfig.serializer.MapSerializer
 import dev.s7a.ktconfig.serializer.StringSerializer
@@ -33,6 +34,13 @@ class MapSerializerTest {
         testSerializer(
             mapOf(1 to "one", 2 to "two", 3 to "three"),
             MapSerializer(IntSerializer, StringSerializer),
+        )
+
+    @Test
+    fun testSignedZeroKeys() =
+        testSerializer(
+            mapOf(-0.0 to "negative", 0.0 to "positive"),
+            MapSerializer(DoubleSerializer, StringSerializer),
         )
 
     @Test

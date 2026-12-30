@@ -15,6 +15,7 @@ object NumberSerializer : Serializer.Keyable<Number> {
     private const val INFINITY = Double.POSITIVE_INFINITY.toString()
     private const val NEGATIVE_INFINITY = Double.NEGATIVE_INFINITY.toString()
     private const val NOT_A_NUMBER = Double.NaN.toString()
+    private const val NEGATIVE_ZERO = (-0.0).toString()
 
     override fun deserialize(value: Any) =
         when (value) {
@@ -27,6 +28,7 @@ object NumberSerializer : Serializer.Keyable<Number> {
                     INFINITY -> Double.POSITIVE_INFINITY
                     NEGATIVE_INFINITY -> Double.NEGATIVE_INFINITY
                     NOT_A_NUMBER -> Double.NaN
+                    NEGATIVE_ZERO -> -0.0
                     else -> BigDecimal(value)
                 }
             }
