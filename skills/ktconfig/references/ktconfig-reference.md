@@ -15,8 +15,8 @@ Use versions that match the current library docs:
 
 ```kotlin
 plugins {
-    kotlin("jvm") version "2.4.10"
-    id("com.google.devtools.ksp") version "2.3.11"
+    kotlin("jvm") version "2.5.0"
+    id("com.google.devtools.ksp") version "2.3.16"
 }
 
 repositories {
@@ -352,8 +352,8 @@ Check these first:
 
 If build errors mention Kotlin compiler APIs, align Kotlin and KSP versions with the documented pair:
 
-- Kotlin `2.4.10`
-- KSP `2.3.11`
+- Kotlin `2.5.0`
+- KSP `2.3.16`
 
 ### `@PathName` deprecation
 

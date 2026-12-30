@@ -85,6 +85,11 @@ class KtConfigWarningCompilationTest {
 
             dependencyResolutionManagement {
                 repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+                versionCatalogs {
+                    create("libs") {
+                        from(files("${rootProjectDir.invariantSeparatorsPath()}/gradle/libs.versions.toml"))
+                    }
+                }
                 repositories {
                     mavenCentral()
                     maven("https://hub.spigotmc.org/nexus/content/groups/public/")
@@ -104,16 +109,16 @@ class KtConfigWarningCompilationTest {
         projectDir.resolve("build.gradle.kts").writeText(
             """
             plugins {
-                kotlin("jvm") version "2.3.21"
-                id("com.google.devtools.ksp") version "2.3.7"
+                alias(libs.plugins.kotlin.jvm)
+                alias(libs.plugins.ksp)
             }
 
             kotlin {
-                jvmToolchain(21)
+                jvmToolchain(25)
             }
 
             dependencies {
-                compileOnly("org.spigotmc:spigot-api:1.21.11-R0.2-SNAPSHOT")
+                compileOnly(libs.spigot)
                 implementation("dev.s7a:ktConfig")
                 ksp("dev.s7a:ktConfig-ksp")
             }
