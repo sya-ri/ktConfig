@@ -1,11 +1,14 @@
 package serializer
 
+import dev.s7a.ktconfig.exception.InvalidFormatException
 import dev.s7a.ktconfig.serializer.DoubleSerializer
 import dev.s7a.ktconfig.serializer.IntSerializer
 import dev.s7a.ktconfig.serializer.MapSerializer
 import dev.s7a.ktconfig.serializer.StringSerializer
+import dev.s7a.ktconfig.serializer.UByteSerializer
 import testSerializer
 import kotlin.test.Test
+import kotlin.test.assertFailsWith
 
 class MapSerializerTest {
     @Test
@@ -42,6 +45,14 @@ class MapSerializerTest {
             mapOf(-0.0 to "negative", 0.0 to "positive"),
             MapSerializer(DoubleSerializer, StringSerializer),
         )
+
+    @Test
+    fun testNegativeUnsignedKey() {
+        val serializer = MapSerializer(UByteSerializer, StringSerializer)
+        assertFailsWith<InvalidFormatException> {
+            serializer.deserialize(mapOf("-2" to "negative", "254" to "positive"))
+        }
+    }
 
     @Test
     fun testNested() =

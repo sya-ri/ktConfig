@@ -1,6 +1,7 @@
 package serializer
 
 import dev.s7a.ktconfig.serializer.UShortSerializer
+import testNegativeUnsignedValue
 import testSerializer
 import kotlin.test.Test
 
@@ -14,4 +15,7 @@ class UShortSerializerTest {
 
     @Test
     fun testNormal() = testSerializer(42u.toUShort(), UShortSerializer)
+
+    @Test
+    fun testNegative() = testNegativeUnsignedValue(UShortSerializer)
 }

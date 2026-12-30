@@ -7,7 +7,7 @@ package dev.s7a.ktconfig.serializer
  * @since 2.0.0
  */
 object UByteSerializer : TransformSerializer.Keyable<UByte, Number>(NumberSerializer) {
-    override fun decode(value: Number) = value.toInt().toUByte()
+    override fun decode(value: Number) = value.requireNonNegative().toInt().toUByte()
 
     override fun encode(value: UByte) = value.toInt()
 }

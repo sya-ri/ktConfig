@@ -1,7 +1,11 @@
 package roundtrip
 
 import dev.s7a.ktconfig.KtConfig
+import dev.s7a.ktconfig.KtConfigError
+import dev.s7a.ktconfig.KtConfigResult
 import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertIs
 
 @OptIn(ExperimentalUnsignedTypes::class)
 @KtConfig
@@ -18,4 +22,13 @@ class ULongArrayRoundTripTest {
             ULongArrayRoundTripLoader::saveToString,
             ULongArrayRoundTripLoader::loadFromString,
         )
+
+    @Test
+    fun testNegativeElement() {
+        val result = ULongArrayRoundTripLoader.loadResultFromString("value: [0, '-2']")
+        val error = assertIs<KtConfigResult.Failure>(result).errors.single()
+
+        assertEquals("value", error.path)
+        assertEquals(KtConfigError.Kind.InvalidFormat, error.kind)
+    }
 }

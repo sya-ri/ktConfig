@@ -1,5 +1,6 @@
 package dev.s7a.ktconfig.serializer
 
+import dev.s7a.ktconfig.exception.InvalidFormatException
 import dev.s7a.ktconfig.exception.UnsupportedConvertException
 import java.math.BigDecimal
 
@@ -39,4 +40,18 @@ object NumberSerializer : Serializer.Keyable<Number> {
         }
 
     override fun serialize(value: Number) = value.toString()
+}
+
+/**
+ * Checks the sign before conversion to an unsigned integer can discard it.
+ * A negative [BigDecimal] can round to zero when converted to [Double].
+ *
+ * @throws InvalidFormatException if this number is negative.
+ */
+internal fun Number.requireNonNegative(): Number {
+    val negative = if (this is BigDecimal) signum() < 0 else toDouble() < 0.0
+    if (negative) {
+        throw InvalidFormatException(toString(), "non-negative number")
+    }
+    return this
 }
