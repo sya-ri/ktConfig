@@ -2,6 +2,7 @@ package serializer
 
 import dev.s7a.ktconfig.serializer.ULongSerializer
 import testSerializer
+import java.math.BigInteger
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -15,14 +16,23 @@ class ULongSerializerTest {
         testSerializer(
             ULong.MAX_VALUE,
             ULongSerializer,
-            expectedYaml = "test: '18446744073709551615'\n",
+            expectedYaml =
+                """
+                test: '18446744073709551615'
+
+                """.trimIndent(),
         )
 
     @Test
-    fun testPreviouslySavedSignedValue() {
-        assertEquals(ULong.MAX_VALUE, ULongSerializer.deserialize("-1"))
+    fun testNormal() = testSerializer(42uL, ULongSerializer)
+
+    @Test
+    fun testEncodeMax() {
+        assertEquals(BigInteger("18446744073709551615"), ULongSerializer.encode(ULong.MAX_VALUE))
     }
 
     @Test
-    fun testNormal() = testSerializer(42uL, ULongSerializer)
+    fun testDeserializeLegacySignedValue() {
+        assertEquals(ULong.MAX_VALUE, ULongSerializer.deserialize("-1"))
+    }
 }

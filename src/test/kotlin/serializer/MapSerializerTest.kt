@@ -9,13 +9,6 @@ import kotlin.test.Test
 
 class MapSerializerTest {
     @Test
-    fun testSignedZeroKeys() =
-        testSerializer(
-            mapOf(-0.0 to "negative", 0.0 to "positive"),
-            MapSerializer(DoubleSerializer, StringSerializer),
-        )
-
-    @Test
     fun testEmpty() =
         testSerializer(
             emptyMap<String, String>(),
@@ -41,6 +34,13 @@ class MapSerializerTest {
         testSerializer(
             mapOf(1 to "one", 2 to "two", 3 to "three"),
             MapSerializer(IntSerializer, StringSerializer),
+        )
+
+    @Test
+    fun testSignedZeroKeys() =
+        testSerializer(
+            mapOf(-0.0 to "negative", 0.0 to "positive"),
+            MapSerializer(DoubleSerializer, StringSerializer),
         )
 
     @Test

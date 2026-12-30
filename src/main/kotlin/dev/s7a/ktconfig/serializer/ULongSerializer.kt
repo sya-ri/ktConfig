@@ -9,8 +9,5 @@ package dev.s7a.ktconfig.serializer
 object ULongSerializer : TransformSerializer.Keyable<ULong, Number>(NumberSerializer) {
     override fun decode(value: Number) = value.toLong().toULong()
 
-    override fun encode(value: ULong) = value.toLong()
-
-    // Keep the unsigned decimal representation even when the value exceeds Long.MAX_VALUE.
-    override fun serialize(value: ULong) = value.toString()
+    override fun encode(value: ULong) = value.toBigInteger()
 }
