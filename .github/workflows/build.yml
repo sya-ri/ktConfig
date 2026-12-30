@@ -53,11 +53,11 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: '3.15'
-      - name: Setup Java 21
+      - name: Setup Java 25
         uses: actions/setup-java@v6
         with:
           distribution: 'zulu'
-          java-version: 21
+          java-version: 25
           cache: gradle
       - name: Compile Minecraft adapter and generate publication POM
         run: ./gradlew :fabric-minecraft-remap:compileKotlin :fabric-minecraft-remap:generatePomFileForMavenPublication -PremapMinecraftVersion=${{ matrix.minecraft }}
