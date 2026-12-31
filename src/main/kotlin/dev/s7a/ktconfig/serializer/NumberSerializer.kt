@@ -40,18 +40,23 @@ object NumberSerializer : Serializer.Keyable<Number> {
         }
 
     override fun serialize(value: Number) = value.toString()
-}
 
-/**
- * Checks the sign before conversion to an unsigned integer can discard it.
- * A negative [BigDecimal] can round to zero when converted to [Double].
- *
- * @throws InvalidFormatException if this number is negative.
- */
-internal fun Number.requireNonNegative(): Number {
-    val negative = if (this is BigDecimal) signum() < 0 else toDouble() < 0.0
-    if (negative) {
-        throw InvalidFormatException(toString(), "non-negative number")
+    /**
+     * Checks the sign before converting [value] to an unsigned integer.
+     * A negative [BigDecimal] can round to zero when converted to [Double].
+     *
+     * @return The original number without loss of precision.
+     * @throws InvalidFormatException if [value] is negative.
+     */
+    internal fun requireNonNegative(value: Number): Number {
+        val isNegative =
+            when (value) {
+                is BigDecimal -> value.signum() < 0
+                else -> value.toDouble() < 0.0
+            }
+        if (isNegative) {
+            throw InvalidFormatException(value.toString(), "non-negative number")
+        }
+        return value
     }
-    return this
 }

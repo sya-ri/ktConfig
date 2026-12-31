@@ -185,14 +185,10 @@ ktConfig supports the following types:
 - `BigInteger`
 - `BigDecimal`
 
-#### Unsigned integers
+#### Unsigned Integers
 
-`UByte`, `UShort`, `UInt`, and `ULong` reject negative values, including quoted numbers, collection elements, and map keys.
-`loadResultFromString` reports `KtConfigError.Kind.InvalidFormat` at the affected property.
-
-ktConfig versions through 2.3.0 could save a `ULong` above `Long.MAX_VALUE` as a negative decimal.
-For values you know were saved this way, convert the old text with `oldText.toLong().toULong().toString()` before loading the file.
-For example, replace `'-2'` with `'18446744073709551614'`.
+`UByte`, `UShort`, `UInt`, and `ULong` reject negative numbers, even when quoted or used as collection elements or map keys.
+`loadResultFromString` reports `KtConfigError.Kind.InvalidFormat` for the affected property.
 
 ### Collections
 

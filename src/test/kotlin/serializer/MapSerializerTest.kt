@@ -48,9 +48,8 @@ class MapSerializerTest {
 
     @Test
     fun testNegativeUnsignedKey() {
-        val serializer = MapSerializer(UByteSerializer, StringSerializer)
         assertFailsWith<InvalidFormatException> {
-            serializer.deserialize(mapOf("-2" to "negative", "254" to "positive"))
+            MapSerializer(UByteSerializer, StringSerializer).deserialize(mapOf("-2" to "negative", "254" to "positive"))
         }
     }
 

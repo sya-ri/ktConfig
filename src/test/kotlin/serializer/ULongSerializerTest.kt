@@ -7,13 +7,17 @@ import java.math.BigInteger
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-@OptIn(ExperimentalUnsignedTypes::class)
 class ULongSerializerTest {
     @Test
     fun testZero() = testSerializer(0uL, ULongSerializer)
 
     @Test
-    fun testMax() =
+    fun testNegativeZero() {
+        assertEquals(0uL, ULongSerializer.deserialize("-0.0"))
+    }
+
+    @Test
+    fun testPositive() =
         testSerializer(
             ULong.MAX_VALUE,
             ULongSerializer,
@@ -25,15 +29,10 @@ class ULongSerializerTest {
         )
 
     @Test
-    fun testNormal() = testSerializer(42uL, ULongSerializer)
-
-    @Test
     fun testNegative() = testNegativeUnsignedValue(ULongSerializer)
 
     @Test
-    fun testNegativeZero() {
-        assertEquals(0uL, ULongSerializer.deserialize("-0.0"))
-    }
+    fun testNormal() = testSerializer(42uL, ULongSerializer)
 
     @Test
     fun testEncodeMax() {
