@@ -10,6 +10,7 @@ import dev.s7a.ktconfig.requireIn
 import dev.s7a.ktconfig.requireNotBlank
 import dev.s7a.ktconfig.requirePositive
 import dev.s7a.ktconfig.type.FormattedVector
+import roundtrip.ULongArrayRoundTripLoader
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -232,6 +233,28 @@ class KtConfigResultTest {
             - [port] Not found value
             """.trimIndent(),
             (result as KtConfigResult.Failure).errors,
+        )
+    }
+
+    @Test
+    fun testLoadResultReturnsInvalidFormatForNegativeUnsignedElement() {
+        val result =
+            ULongArrayRoundTripLoader.loadResultFromString(
+                """
+                value:
+                  - 0
+                  - '-2'
+                """.trimIndent(),
+            )
+        val errors = (result as KtConfigResult.Failure).errors
+
+        assertEquals(KtConfigError.Kind.InvalidFormat, errors.single().kind)
+        assertErrorMessage(
+            """
+            Failed to load config (1 error):
+            - [value] Invalid format: -2, expected: non-negative number
+            """.trimIndent(),
+            errors,
         )
     }
 

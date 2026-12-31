@@ -1,10 +1,12 @@
 import dev.s7a.ktconfig.KtConfigLoader
+import dev.s7a.ktconfig.exception.InvalidFormatException
 import dev.s7a.ktconfig.serializer.MapSerializer
 import dev.s7a.ktconfig.serializer.Serializer
 import dev.s7a.ktconfig.serializer.StringSerializer
 import org.bukkit.configuration.file.YamlConfiguration
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
 
 fun testConfiguration(block: (configuration: YamlConfiguration) -> Unit) =
@@ -13,6 +15,14 @@ fun testConfiguration(block: (configuration: YamlConfiguration) -> Unit) =
             options().pathSeparator(KtConfigLoader.PATH_SEPARATOR)
         },
     )
+
+fun testNegativeUnsignedValue(serializer: Serializer<*>) {
+    listOf(-2, "-1", -0.5, "-1E-400", "-18446744073709551616").forEach { value ->
+        assertFailsWith<InvalidFormatException>("Expected $value to be rejected") {
+            serializer.deserialize(value)
+        }
+    }
+}
 
 private fun <T> testSerializerKey(
     expected: T,

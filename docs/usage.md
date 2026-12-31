@@ -185,6 +185,11 @@ ktConfig supports the following types:
 - `BigInteger`
 - `BigDecimal`
 
+#### Unsigned Integers
+
+`UByte`, `UShort`, `UInt`, and `ULong` reject negative numbers, even when quoted or used as collection elements or map keys.
+`loadResultFromString` reports `KtConfigError.Kind.InvalidFormat` for the affected property.
+
 ### Collections
 
 - `List`
