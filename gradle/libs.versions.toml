@@ -22,7 +22,7 @@ mavenPublish = "0.37.0"
 # Libraries
 spigot8 = "1.8.8-R0.1-SNAPSHOT"
 spigot = "1.21.11-R0.2-SNAPSHOT"
-paper = "26.3.build.278-stable"
+paper = "26.3.build.279-stable"
 mockbukkit = "4.134.1"
 adventure = "5.2.0"
 configurate = "4.2.0"
